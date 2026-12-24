@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meelah &amp; Kamal</title>
+<meta name="claude:search" content="A wedding memories website for Meelah and Kamal, married in December 2026. Visitors see how long the couple has been married, their wedding story, the bride and groom, a gallery of over 300 wedding photos to view and download, where each event took place, the invitation video and a message wall. Ivory and gold, laid out like a classic wedding website template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#fbf5e8;--ink:#5b4120;--soft:#8a7048;--gold:#b0832a;--btn:#d9ad5c;--line:#cfae6c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 14px/1.7 Poppins,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+h2{font:600 clamp(32px,4.6vw,44px)/1.1 "Dancing Script",cursive;color:var(--gold);text-align:center;margin:0 0 clamp(28px,5vw,56px)}
+h3{font:600 clamp(20px,2.6vw,26px)/1.2 "Dancing Script",cursive;color:var(--gold);margin:0}
+.date{font-size:12px;font-weight:400;margin:2px 0 8px}
+section{padding:clamp(56px,10vw,120px) 3vw 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;background:var(--btn);color:#3a2a10;border:1px solid var(--btn);font:400 13px Poppins,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.line{background:transparent;color:var(--gold);border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cover{width:100%;height:100%;object-fit:cover}
+
+/* hero */
+.hero{position:relative;height:clamp(320px,56vw,620px);display:grid;place-items:center;overflow:hidden;padding:0}
+.hero>img{position:absolute;inset:0;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(40,26,8,.32)}
+.hero .box{position:relative;z-index:1;width:min(50%,480px);min-width:280px;border:1px solid rgba(240,210,150,.9);background:rgba(40,26,8,.28);padding:clamp(22px,4vw,40px) 18px;text-align:center;color:#f3dcab}
+.hero h1{font:600 clamp(36px,6.4vw,62px)/1.1 "Dancing Script",cursive;color:#f3cf8a;margin:0 0 clamp(14px,3vw,26px)}
+.hero p{margin:0;font-size:clamp(11px,1.5vw,14px);text-transform:uppercase}
+.hero .rule{height:1px;background:rgba(240,210,150,.9);width:80%;margin:clamp(10px,2vw,18px) auto}
+
+/* count */
+.count{text-align:center;padding-block:clamp(48px,9vw,96px)}
+.count p{margin:0;font-size:13px;text-transform:uppercase;font-weight:400}
+.count .rule{height:1px;background:var(--line);width:min(70%,720px);margin:10px auto 14px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(70%,720px);margin:0 auto}
+.cd b{display:block;font:500 clamp(34px,6vw,58px)/1.1 "Dancing Script",cursive;color:var(--gold)}
+.cd span{font-size:10px;text-transform:uppercase}
+.wide{padding:0;height:clamp(260px,66vw,720px)}.wide img{object-position:50% 28%}
+
+/* story */
+.story{position:relative;width:min(76%,860px);margin:0 auto;padding-bottom:6px}
+.story::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:clamp(20px,4vw,40px) 0;position:relative}
+.st::after{content:"";position:absolute;left:50%;bottom:0;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--gold)}
+.st .txt{padding:0 clamp(12px,4vw,56px)}
+.st p{margin:0;font-size:clamp(11px,1.4vw,13px)}
+.st .pic{display:flex;justify-content:center;position:relative}
+.ring{width:min(100%,clamp(120px,25vw,250px));aspect-ratio:1;border-radius:50%;border:1px solid var(--line);padding:6px}
+.ring img{border-radius:50%}
+.st .pic::before{content:"";position:absolute;top:30%;width:clamp(20px,5vw,60px);height:40%;border:1px solid var(--line);border-color:var(--line) transparent transparent var(--line);border-radius:60% 0 0 0}
+.st:nth-child(odd) .pic::before{left:0;transform:scaleX(1)}
+.st:nth-child(even) .pic{order:-1}
+.st:nth-child(even) .pic::before{right:0;transform:scaleX(-1)}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(76%,760px);margin:0 auto;border:1px solid var(--line)}
+.about>div{border:1px solid var(--line);aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,4.5vw,48px)}
+.about p{margin:8px 0 0;font-size:clamp(11px,1.4vw,13px)}
+.about .ph{padding:clamp(14px,4.5vw,48px)}
+.about .ph img{aspect-ratio:1}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.2vw,12px)}
+.gal button{padding:0;border:0;background:none;cursor:zoom-in;display:block}
+.gal img{width:100%;object-fit:cover}
+.gal .l img{aspect-ratio:1.37}.gal .p img{aspect-ratio:.66}.gal .l2 img{aspect-ratio:1.5}
+.more{text-align:center;margin-top:clamp(20px,4vw,36px)}
+#all{margin-top:clamp(28px,5vw,48px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.tabs button{min-height:40px;padding:6px 14px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#3a2a10}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,170px),1fr));gap:8px}
+.grid button{padding:0;border:0;background:var(--line);cursor:zoom-in;aspect-ratio:1}
+.grid .tile{display:block;width:100%;height:100%;background-size:500% 500%;background-repeat:no-repeat}.tile.s0{background-image:url(photos/sheets/s00.jpg)}.tile.s1{background-image:url(photos/sheets/s01.jpg)}.tile.s2{background-image:url(photos/sheets/s02.jpg)}.tile.s3{background-image:url(photos/sheets/s03.jpg)}.tile.s4{background-image:url(photos/sheets/s04.jpg)}.tile.s5{background-image:url(photos/sheets/s05.jpg)}.tile.s6{background-image:url(photos/sheets/s06.jpg)}.tile.s7{background-image:url(photos/sheets/s07.jpg)}.tile.s8{background-image:url(photos/sheets/s08.jpg)}.tile.s9{background-image:url(photos/sheets/s09.jpg)}.tile.s10{background-image:url(photos/sheets/s10.jpg)}.tile.s11{background-image:url(photos/sheets/s11.jpg)}.tile.s12{background-image:url(photos/sheets/s12.jpg)}.tile.x0{background-position-x:0%}.tile.y0{background-position-y:0%}.tile.x1{background-position-x:25%}.tile.y1{background-position-y:25%}.tile.x2{background-position-x:50%}.tile.y2{background-position-y:50%}.tile.x3{background-position-x:75%}.tile.y3{background-position-y:75%}.tile.x4{background-position-x:100%}.tile.y4{background-position-y:100%}
+
+/* time & place */
+.tp{display:flex;gap:clamp(8px,1.4vw,12px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.card{flex:0 0 clamp(220px,30%,330px);scroll-snap-align:start;border:1px solid var(--line);padding:clamp(14px,2.4vw,20px);display:flex;flex-direction:column}
+.card img{aspect-ratio:1.5;width:100%;object-fit:cover;margin-bottom:clamp(14px,2.4vw,24px)}
+.card p{margin:6px 0 0;font-size:clamp(11px,1.3vw,13px)}
+.card .sp{flex:1;min-height:14px}
+.card .btn{width:100%}
+
+/* video */
+.vid video{width:100%;aspect-ratio:16/9;background:#000}
+
+/* thanks / quote */
+.center{text-align:center}
+.center h4{font:400 clamp(16px,2.2vw,20px) Poppins,sans-serif;color:var(--gold);margin:0 0 14px}
+.center p{max-width:560px;margin:0 auto 24px;font-size:clamp(11px,1.4vw,13px)}
+blockquote{font:500 clamp(24px,3.8vw,36px)/1.3 "Dancing Script",cursive;color:var(--gold);max-width:720px;margin:0 auto}
+cite{display:block;font:400 clamp(14px,2vw,18px) Poppins,sans-serif;font-style:normal;margin-top:14px}
+
+/* message wall */
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.2vw,10px)}
+.msg{border:1px solid var(--line);aspect-ratio:1.1;padding:clamp(12px,4vw,34px);display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vw,20px);font-size:clamp(10px,1.35vw,13px)}
+.msg small{font-size:inherit}
+.msg.form{aspect-ratio:auto;grid-column:1/-1;max-width:560px;width:100%;margin:clamp(10px,2vw,18px) auto 0;gap:10px}
+.msg input,.msg textarea{width:100%;font:16px Poppins,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 0;border-radius:0}
+.msg label{font-size:13px}
+
+.final{text-align:center;padding-bottom:clamp(56px,10vw,110px)}
+.final .row{display:flex;flex-direction:column;align-items:center;gap:12px}
+.final .btn{min-width:170px}
+
+/* lightbox */
+dialog{border:0;padding:0;background:rgba(25,17,6,.94);color:#f6e7c6;width:100vw;height:100%;max-width:none;max-height:none;margin:0}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog .top,dialog .bot{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+dialog .top{justify-content:space-between}
+dialog .stage{display:grid;place-items:center;padding:0 8px;position:relative}
+dialog .stage img{max-height:100%;max-width:100%;object-fit:contain}
+dialog .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;background:rgba(0,0,0,.35);color:#f3cf8a;font-size:30px;cursor:pointer}
+dialog .prev{left:6px}dialog .next{right:6px}
+dialog .bot{justify-content:center}
+dialog .x{background:transparent;border:1px solid #c9a865;color:#f3cf8a;min-height:44px;min-width:44px;cursor:pointer;font-size:20px}
+dialog .hint{font-size:12px;color:#d9c39a;width:100%;text-align:center}
+@media(max-width:560px){.hero .box{width:86%}.story{width:94%}.about{width:94%}.cd{width:92%}.wall{grid-template-columns:minmax(0,1fr)}.msg{aspect-ratio:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="cover" src="photos/full/p007.jpg" alt="Meelah and Kamal seated with family on their wedding day">
+  <div class="box">
+    <h1>Meelah &amp; Kamal</h1>
+    <p>We got married!</p>
+    <div class="rule"></div>
+    <p>Saturday, December 19th, 2026</p>
+  </div>
+</header>
+
+<section class="count" aria-label="Married for">
+  <p>Happily married for</p>
+  <div class="rule"></div>
+  <div class="cd">
+    <div><b id="cd-d">0</b><span>Days</span></div>
+    <div><b id="cd-h">00</b><span>Hours</span></div>
+    <div><b id="cd-m">00</b><span>Minutes</span></div>
+    <div><b id="cd-s">00</b><span>Seconds</span></div>
+  </div>
+</section>
+
+<section class="wide"><img class="cover" src="photos/full/p010.jpg" alt="Meelah and Kamal standing together"></section>
+
+<section id="story">
+  <h2>Our Story</h2>
+  <div class="story">
+    <div class="st">
+      <div class="txt"><h3>Hausa Day</h3><div class="date">Friday, December 18th, 2026</div><p>Meelah's Hausa Day, a celebration of culture and tradition, surrounded by family and friends in coral beads and colour.</p></div>
+      <div class="pic"><div class="ring"><img class="cover" src="photos/full/p040.jpg" alt="Meelah at her Hausa Day"></div></div>
+    </div>
+    <div class="st">
+      <div class="txt"><h3>Wedding Fatiha</h3><div class="date">Saturday, December 19th, 2026</div><p>The families of Late Nuhu Ahmad (Liman) and Late Galadiman Fada, Abubakar Sambo gathered at Masallacin Nuhu Jumare, Zaria City, for the Fatiha.</p></div>
+      <div class="pic"><div class="ring"><img class="cover" src="photos/full/p210.jpg" alt="Family and guests at the Fatiha"></div></div>
+    </div>
+    <div class="st">
+      <div class="txt"><h3>The Bride</h3><div class="date">December 2026</div><p>Meelah in blue and blush lace, receiving the love and prayers of her family and friends.</p></div>
+      <div class="pic"><div class="ring"><img class="cover" src="photos/full/p022.jpg" alt="Meelah in her blue veil"></div></div>
+    </div>
+    <div class="st">
+      <div class="txt"><h3>Together</h3><div class="date">December 2026</div><p>Husband and wife, Alhamdulillah. The beginning of a new chapter for Meelah and Kamal.</p></div>
+      <div class="pic"><div class="ring"><img class="cover" src="photos/full/p010.jpg" alt="Meelah and Kamal standing together"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <div class="about">
+    <div><h3>Jamila Muazu</h3><p>Meelah, the bride, radiant through every celebration, from her Hausa Day to the Fatiha.</p></div>
+    <div class="ph"><img class="cover" src="photos/full/p022.jpg" alt="Meelah"></div>
+    <div class="ph"><img class="cover" src="img/groom.jpg" alt="Kamal"></div>
+    <div><h3>Aliyu Kamal</h3><p>Kamal, the groom, celebrated by his family, friends and the many guests who came out for the Fatiha.</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gal" id="gal"></div>
+  <div class="more"><button class="btn" id="showAll" type="button" aria-expanded="false" aria-controls="all">See all photos</button></div>
+  <div id="all" hidden>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter photos"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="place">
+  <h2>Time &amp; Place</h2>
+  <div class="tp">
+    <article class="card">
+      <img src="photos/full/p043.jpg" alt="Meelah with friends at her Hausa Day" loading="lazy">
+      <h3>Hausa Day</h3>
+      <p>A celebration of culture and tradition for the bride, with music, colour and close family and friends.</p>
+      <p>Friday, December 18th, 2026</p>
+      <div class="sp"></div>
+      <button class="btn" type="button" data-filter="hausa">See photos</button>
+    </article>
+    <article class="card">
+      <img src="photos/full/p196.jpg" alt="Guests gathered for the Wedding Fatiha" loading="lazy">
+      <h3>Wedding Fatiha</h3>
+      <p>The Fatiha of Jamila Muazu and Aliyu Kamal, witnessed by both families and many guests.</p>
+      <p>Saturday, December 19th, 2026<br>2:30 PM</p>
+      <p>Masallacin Nuhu Jumare<br>No. 87, Anguwan Dan Madami, Zaria City</p>
+      <div class="sp"></div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Masallacin%20Nuhu%20Jumare%2C%20Anguwan%20Dan%20Madami%2C%20Zaria" target="_blank" rel="noopener">maps.google.com</a>
+    </article>
+    <article class="card">
+      <img src="photos/full/p010.jpg" alt="Meelah and Kamal" loading="lazy">
+      <h3>Bride &amp; Groom</h3>
+      <p>Portraits of the newly married couple and the bride with her family and friends.</p>
+      <p>December 2026</p>
+      <div class="sp"></div>
+      <button class="btn" type="button" data-filter="couple">See photos</button>
+    </article>
+  </div>
+</section>
+
+<section class="vid" aria-label="Our invitation video">
+  <video controls playsinline preload="none" poster="video/poster-wide.jpg"><source src="video/invitation-wide.mp4" type="video/mp4"></video>
+</section>
+
+<section class="center">
+  <h2>Thank You &amp;<br>Photos</h2>
+  <h4>We Got Married!</h4>
+  <p>Thank you for your prayers, your presence and your love. Every photo from our celebrations is here for you to view and download.</p>
+  <button class="btn" type="button" data-filter="all">Download photos</button>
+</section>
+
+<section class="center">
+  <blockquote>"And We created you in pairs."</blockquote>
+  <cite>— Surah An-Naba (78:8)</cite>
+</section>
+
+<section id="wall">
+  <h2>Message Wall</h2>
+  <div class="wall" id="msgs"></div>
+  <form class="msg form" id="wishForm">
+    <label for="wName">Your name</label>
+    <input id="wName" autocomplete="name" required>
+    <label for="wText">Your message for the couple</label>
+    <textarea id="wText" rows="3" required></textarea>
+    <button class="btn" type="submit">Send on WhatsApp</button>
+  </form>
+</section>
+
+<section class="final">
+  <div class="row">
+    <button class="btn" type="button" data-filter="all">View all photos</button>
+    <a class="btn line" href="#wall">Leave a message</a>
+  </div>
+</section>
+
+<dialog id="lb" aria-label="Photo viewer">
+  <div class="top"><span id="lbCount"></span><button class="x" id="lbClose" type="button" aria-label="Close">×</button></div>
+  <div class="stage">
+    <img id="lbImg" alt="">
+    <button class="nav prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+    <button class="nav next" id="lbNext" type="button" aria-label="Next photo">›</button>
+  </div>
+  <div class="bot">
+    <button class="btn" id="lbSave" type="button" hidden>Download</button>
+    <a class="btn" id="lbOpen" target="_blank" rel="noopener">Open full size</a>
+    <span class="hint" id="lbHint">Opens the photo full size. Press and hold (phone) or right-click (computer) to save it.</span>
+  </div>
+</dialog>
+
+<script>
+{
+  const PHOTOS = [{"f":"p001.jpg","c":"family"},{"f":"p002.jpg","c":"family"},{"f":"p003.jpg","c":"family"},{"f":"p004.jpg","c":"family"},{"f":"p005.jpg","c":"family"},{"f":"p006.jpg","c":"couple"},{"f":"p007.jpg","c":"couple"},{"f":"p008.jpg","c":"couple"},{"f":"p009.jpg","c":"couple"},{"f":"p010.jpg","c":"couple"},{"f":"p011.jpg","c":"couple"},{"f":"p012.jpg","c":"couple"},{"f":"p013.jpg","c":"family"},{"f":"p014.jpg","c":"family"},{"f":"p015.jpg","c":"bride"},{"f":"p016.jpg","c":"bride"},{"f":"p017.jpg","c":"bride"},{"f":"p018.jpg","c":"bride"},{"f":"p019.jpg","c":"bride"},{"f":"p020.jpg","c":"bride"},{"f":"p021.jpg","c":"bride"},{"f":"p022.jpg","c":"bride"},{"f":"p023.jpg","c":"bride"},{"f":"p024.jpg","c":"bride"},{"f":"p025.jpg","c":"bride"},{"f":"p026.jpg","c":"bride"},{"f":"p027.jpg","c":"bride"},{"f":"p028.jpg","c":"bride"},{"f":"p029.jpg","c":"bride"},{"f":"p030.jpg","c":"bride"},{"f":"p031.jpg","c":"bride"},{"f":"p032.jpg","c":"bride"},{"f":"p033.jpg","c":"bride"},{"f":"p034.jpg","c":"bride"},{"f":"p035.jpg","c":"bride"},{"f":"p036.jpg","c":"bride"},{"f":"p037.jpg","c":"hausa"},{"f":"p038.jpg","c":"hausa"},{"f":"p039.jpg","c":"hausa"},{"f":"p040.jpg","c":"hausa"},{"f":"p041.jpg","c":"hausa"},{"f":"p042.jpg","c":"hausa"},{"f":"p043.jpg","c":"hausa"},{"f":"p044.jpg","c":"hausa"},{"f":"p045.jpg","c":"hausa"},{"f":"p046.jpg","c":"hausa"},{"f":"p047.jpg","c":"hausa"},{"f":"p048.jpg","c":"hausa"},{"f":"p049.jpg","c":"hausa"},{"f":"p050.jpg","c":"hausa"},{"f":"p051.jpg","c":"hausa"},{"f":"p052.jpg","c":"hausa"},{"f":"p053.jpg","c":"hausa"},{"f":"p054.jpg","c":"hausa"},{"f":"p055.jpg","c":"hausa"},{"f":"p056.jpg","c":"hausa"},{"f":"p057.jpg","c":"hausa"},{"f":"p058.jpg","c":"hausa"},{"f":"p059.jpg","c":"hausa"},{"f":"p060.jpg","c":"hausa"},{"f":"p061.jpg","c":"hausa"},{"f":"p062.jpg","c":"hausa"},{"f":"p063.jpg","c":"hausa"},{"f":"p064.jpg","c":"hausa"},{"f":"p065.jpg","c":"hausa"},{"f":"p066.jpg","c":"hausa"},{"f":"p067.jpg","c":"hausa"},{"f":"p068.jpg","c":"hausa"},{"f":"p069.jpg","c":"hausa"},{"f":"p070.jpg","c":"hausa"},{"f":"p071.jpg","c":"hausa"},{"f":"p072.jpg","c":"hausa"},{"f":"p073.jpg","c":"hausa"},{"f":"p074.jpg","c":"hausa"},{"f":"p075.jpg","c":"hausa"},{"f":"p076.jpg","c":"hausa"},{"f":"p077.jpg","c":"hausa"},{"f":"p078.jpg","c":"hausa"},{"f":"p079.jpg","c":"hausa"},{"f":"p080.jpg","c":"hausa"},{"f":"p081.jpg","c":"hausa"},{"f":"p082.jpg","c":"hausa"},{"f":"p083.jpg","c":"hausa"},{"f":"p084.jpg","c":"hausa"},{"f":"p085.jpg","c":"hausa"},{"f":"p086.jpg","c":"hausa"},{"f":"p087.jpg","c":"hausa"},{"f":"p088.jpg","c":"hausa"},{"f":"p089.jpg","c":"hausa"},{"f":"p090.jpg","c":"hausa"},{"f":"p091.jpg","c":"hausa"},{"f":"p092.jpg","c":"hausa"},{"f":"p093.jpg","c":"hausa"},{"f":"p094.jpg","c":"hausa"},{"f":"p095.jpg","c":"hausa"},{"f":"p096.jpg","c":"hausa"},{"f":"p097.jpg","c":"hausa"},{"f":"p098.jpg","c":"hausa"},{"f":"p099.jpg","c":"hausa"},{"f":"p100.jpg","c":"hausa"},{"f":"p101.jpg","c":"hausa"},{"f":"p102.jpg","c":"hausa"},{"f":"p103.jpg","c":"hausa"},{"f":"p104.jpg","c":"hausa"},{"f":"p105.jpg","c":"hausa"},{"f":"p106.jpg","c":"hausa"},{"f":"p107.jpg","c":"hausa"},{"f":"p108.jpg","c":"hausa"},{"f":"p109.jpg","c":"hausa"},{"f":"p110.jpg","c":"hausa"},{"f":"p111.jpg","c":"hausa"},{"f":"p112.jpg","c":"hausa"},{"f":"p113.jpg","c":"hausa"},{"f":"p114.jpg","c":"family"},{"f":"p115.jpg","c":"family"},{"f":"p116.jpg","c":"family"},{"f":"p117.jpg","c":"family"},{"f":"p118.jpg","c":"family"},{"f":"p119.jpg","c":"family"},{"f":"p120.jpg","c":"family"},{"f":"p121.jpg","c":"family"},{"f":"p122.jpg","c":"family"},{"f":"p123.jpg","c":"family"},{"f":"p124.jpg","c":"family"},{"f":"p125.jpg","c":"family"},{"f":"p126.jpg","c":"family"},{"f":"p127.jpg","c":"family"},{"f":"p128.jpg","c":"family"},{"f":"p129.jpg","c":"family"},{"f":"p130.jpg","c":"family"},{"f":"p131.jpg","c":"groom"},{"f":"p132.jpg","c":"groom"},{"f":"p133.jpg","c":"groom"},{"f":"p134.jpg","c":"groom"},{"f":"p135.jpg","c":"groom"},{"f":"p136.jpg","c":"groom"},{"f":"p137.jpg","c":"groom"},{"f":"p138.jpg","c":"groom"},{"f":"p139.jpg","c":"groom"},{"f":"p140.jpg","c":"groom"},{"f":"p141.jpg","c":"groom"},{"f":"p142.jpg","c":"groom"},{"f":"p143.jpg","c":"groom"},{"f":"p144.jpg","c":"groom"},{"f":"p145.jpg","c":"groom"},{"f":"p146.jpg","c":"groom"},{"f":"p147.jpg","c":"groom"},{"f":"p148.jpg","c":"groom"},{"f":"p149.jpg","c":"groom"},{"f":"p150.jpg","c":"groom"},{"f":"p151.jpg","c":"groom"},{"f":"p152.jpg","c":"groom"},{"f":"p153.jpg","c":"groom"},{"f":"p154.jpg","c":"groom"},{"f":"p155.jpg","c":"groom"},{"f":"p156.jpg","c":"groom"},{"f":"p157.jpg","c":"groom"},{"f":"p158.jpg","c":"groom"},{"f":"p159.jpg","c":"groom"},{"f":"p160.jpg","c":"groom"},{"f":"p161.jpg","c":"groom"},{"f":"p162.jpg","c":"groom"},{"f":"p163.jpg","c":"groom"},{"f":"p164.jpg","c":"groom"},{"f":"p165.jpg","c":"groom"},{"f":"p166.jpg","c":"groom"},{"f":"p167.jpg","c":"groom"},{"f":"p168.jpg","c":"groom"},{"f":"p169.jpg","c":"groom"},{"f":"p170.jpg","c":"groom"},{"f":"p171.jpg","c":"groom"},{"f":"p172.jpg","c":"groom"},{"f":"p173.jpg","c":"groom"},{"f":"p174.jpg","c":"groom"},{"f":"p175.jpg","c":"groom"},{"f":"p176.jpg","c":"groom"},{"f":"p177.jpg","c":"groom"},{"f":"p178.jpg","c":"groom"},{"f":"p179.jpg","c":"groom"},{"f":"p180.jpg","c":"groom"},{"f":"p181.jpg","c":"groom"},{"f":"p182.jpg","c":"groom"},{"f":"p183.jpg","c":"groom"},{"f":"p184.jpg","c":"groom"},{"f":"p185.jpg","c":"groom"},{"f":"p186.jpg","c":"groom"},{"f":"p187.jpg","c":"groom"},{"f":"p188.jpg","c":"groom"},{"f":"p189.jpg","c":"groom"},{"f":"p190.jpg","c":"groom"},{"f":"p191.jpg","c":"groom"},{"f":"p192.jpg","c":"groom"},{"f":"p193.jpg","c":"groom"},{"f":"p194.jpg","c":"groom"},{"f":"p195.jpg","c":"groom"},{"f":"p196.jpg","c":"groom"},{"f":"p197.jpg","c":"groom"},{"f":"p198.jpg","c":"groom"},{"f":"p199.jpg","c":"groom"},{"f":"p200.jpg","c":"groom"},{"f":"p201.jpg","c":"groom"},{"f":"p202.jpg","c":"groom"},{"f":"p203.jpg","c":"groom"},{"f":"p204.jpg","c":"groom"},{"f":"p205.jpg","c":"groom"},{"f":"p206.jpg","c":"groom"},{"f":"p207.jpg","c":"groom"},{"f":"p208.jpg","c":"groom"},{"f":"p209.jpg","c":"groom"},{"f":"p210.jpg","c":"groom"},{"f":"p211.jpg","c":"groom"},{"f":"p212.jpg","c":"groom"},{"f":"p213.jpg","c":"groom"},{"f":"p214.jpg","c":"groom"},{"f":"p215.jpg","c":"groom"},{"f":"p216.jpg","c":"groom"},{"f":"p217.jpg","c":"groom"},{"f":"p218.jpg","c":"groom"},{"f":"p219.jpg","c":"groom"},{"f":"p220.jpg","c":"groom"},{"f":"p221.jpg","c":"groom"},{"f":"p222.jpg","c":"groom"},{"f":"p223.jpg","c":"groom"},{"f":"p224.jpg","c":"groom"},{"f":"p225.jpg","c":"groom"},{"f":"p226.jpg","c":"groom"},{"f":"p227.jpg","c":"groom"},{"f":"p228.jpg","c":"groom"},{"f":"p229.jpg","c":"groom"},{"f":"p230.jpg","c":"groom"},{"f":"p231.jpg","c":"groom"},{"f":"p232.jpg","c":"groom"},{"f":"p233.jpg","c":"groom"},{"f":"p234.jpg","c":"groom"},{"f":"p235.jpg","c":"groom"},{"f":"p236.jpg","c":"groom"},{"f":"p237.jpg","c":"groom"},{"f":"p238.jpg","c":"groom"},{"f":"p239.jpg","c":"groom"},{"f":"p240.jpg","c":"groom"},{"f":"p241.jpg","c":"groom"},{"f":"p242.jpg","c":"groom"},{"f":"p243.jpg","c":"groom"},{"f":"p244.jpg","c":"groom"},{"f":"p245.jpg","c":"groom"},{"f":"p246.jpg","c":"groom"},{"f":"p247.jpg","c":"groom"},{"f":"p248.jpg","c":"groom"},{"f":"p249.jpg","c":"groom"},{"f":"p250.jpg","c":"groom"},{"f":"p251.jpg","c":"groom"},{"f":"p252.jpg","c":"groom"},{"f":"p253.jpg","c":"groom"},{"f":"p254.jpg","c":"groom"},{"f":"p255.jpg","c":"groom"},{"f":"p256.jpg","c":"groom"},{"f":"p257.jpg","c":"groom"},{"f":"p258.jpg","c":"groom"},{"f":"p259.jpg","c":"groom"},{"f":"p260.jpg","c":"groom"},{"f":"p261.jpg","c":"groom"},{"f":"p262.jpg","c":"groom"},{"f":"p263.jpg","c":"groom"},{"f":"p264.jpg","c":"groom"},{"f":"p265.jpg","c":"groom"},{"f":"p266.jpg","c":"groom"},{"f":"p267.jpg","c":"groom"},{"f":"p268.jpg","c":"groom"},{"f":"p269.jpg","c":"groom"},{"f":"p270.jpg","c":"groom"},{"f":"p271.jpg","c":"groom"},{"f":"p272.jpg","c":"groom"},{"f":"p273.jpg","c":"groom"},{"f":"p274.jpg","c":"groom"},{"f":"p275.jpg","c":"groom"},{"f":"p276.jpg","c":"groom"},{"f":"p277.jpg","c":"groom"},{"f":"p278.jpg","c":"groom"},{"f":"p279.jpg","c":"groom"},{"f":"p280.jpg","c":"groom"},{"f":"p281.jpg","c":"groom"},{"f":"p282.jpg","c":"groom"},{"f":"p283.jpg","c":"groom"},{"f":"p284.jpg","c":"groom"},{"f":"p285.jpg","c":"groom"},{"f":"p286.jpg","c":"groom"},{"f":"p287.jpg","c":"groom"},{"f":"p288.jpg","c":"groom"},{"f":"p289.jpg","c":"groom"},{"f":"p290.jpg","c":"groom"},{"f":"p291.jpg","c":"groom"},{"f":"p292.jpg","c":"groom"},{"f":"p293.jpg","c":"groom"},{"f":"p294.jpg","c":"groom"},{"f":"p295.jpg","c":"groom"},{"f":"p296.jpg","c":"groom"},{"f":"p297.jpg","c":"groom"},{"f":"p298.jpg","c":"groom"},{"f":"p299.jpg","c":"groom"},{"f":"p300.jpg","c":"groom"},{"f":"p301.jpg","c":"groom"},{"f":"p302.jpg","c":"groom"},{"f":"p303.jpg","c":"groom"},{"f":"p304.jpg","c":"groom"},{"f":"p305.jpg","c":"groom"},{"f":"p306.jpg","c":"groom"},{"f":"p307.jpg","c":"groom"},{"f":"p308.jpg","c":"groom"},{"f":"p309.jpg","c":"groom"},{"f":"p310.jpg","c":"groom"},{"f":"p311.jpg","c":"groom"},{"f":"p312.jpg","c":"groom"},{"f":"p313.jpg","c":"groom"},{"f":"p314.jpg","c":"groom"}];
+  const CATS = [['all','All'],['couple','Couple'],['bride','Bride'],['hausa','Hausa Day'],['family','Family'],['groom','Groom & guests']];
+  const WISHES = [
+    ['Barakallahu laka, wa baraka alaika, wa jama\'a bainakuma fi khair. May Allah bless you, shower His blessings upon you, and join you together in goodness.', 'Dua for newlyweds, Sunan Abi Dawud'],
+    ['And among His signs is that He created for you spouses from among yourselves so that you may find tranquillity in them, and He placed between you affection and mercy.', 'Surah Ar-Rum (30:21)'],
+    ['They are a garment for you and you are a garment for them.', 'Surah Al-Baqarah (2:187)'],
+    ['Our Lord, grant us from among our spouses and offspring comfort to our eyes, and make us an example for the righteous.', 'Surah Al-Furqan (25:74)'],
+    ['It is He who created you from one soul and created from it its mate, that he might dwell in tranquillity with her.', 'Surah Al-A\'raf (7:189)'],
+    ['Allah has made for you spouses from among yourselves and has made for you from your spouses children and grandchildren.', 'Surah An-Nahl (16:72)'],
+  ];
+  const HIGHLIGHTS = [['p002','l'],['p084','l'],['p060','l'],['p024','p'],['p011','p'],['p105','p'],['p155','l2'],['p225','l2'],['p032','l2']];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const idx = Object.fromEntries(PHOTOS.map((p, i) => [p.f, i]));
+  const label = c => (CATS.find(x => x[0] === c) || [, ''])[1];
+
+  // married-for counter from 19 Dec 2026, 2:30 PM WAT
+  const since = Date.parse('2026-12-19T14:30:00+01:00');
+  const two = n => String(n).padStart(2, '0');
+  const tick = () => {
+    let s = Math.max(0, Math.floor((Date.now() - since) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    $('cd-d').textContent = d; $('cd-h').textContent = two(h);
+    $('cd-m').textContent = two(Math.floor(s / 60)); $('cd-s').textContent = two(s % 60);
+  };
+  tick(); const clock = setInterval(tick, 1000);
+
+  // highlight gallery (template's 3 x 3)
+  $('gal').innerHTML = HIGHLIGHTS.map(([f, k]) => `<button type="button" class="${k}" data-i="${idx[f + '.jpg']}"><img src="photos/full/${f}.jpg" alt="Wedding photo" loading="lazy"></button>`).join('');
+  $('showAll').textContent = `See all ${PHOTOS.length} photos`;
+
+  // full gallery
+  let filter = 'all', view = PHOTOS.map((_, i) => i);
+  const counts = c => c === 'all' ? PHOTOS.length : PHOTOS.filter(p => p.c === c).length;
+  $('tabs').innerHTML = CATS.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === 'all'}">${n} (${counts(k)})</button>`).join('');
+  const drawGrid = () => {
+    view = PHOTOS.map((p, i) => i).filter(i => filter === 'all' || PHOTOS[i].c === filter);
+    $('grid').innerHTML = view.map(i => `<button type="button" data-i="${i}" aria-label="${esc(label(PHOTOS[i].c))} photo ${i + 1}"><span class="tile s${Math.floor(i / 25)} x${i % 5} y${Math.floor(i / 5) % 5}"></span></button>`).join('');
+    for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.k === filter);
+  };
+  const openAll = (k) => {
+    if (k) filter = k;
+    $('all').hidden = false; $('showAll').setAttribute('aria-expanded', 'true');
+    $('showAll').parentElement.hidden = true;
+    drawGrid();
+    $('all').scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+  $('showAll').addEventListener('click', () => openAll());
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.k; drawGrid(); } });
+  for (const b of document.querySelectorAll('[data-filter]')) b.addEventListener('click', () => openAll(b.dataset.filter));
+
+  // lightbox
+  const lb = $('lb'); let list = [], pos = 0, dl = null;
+  const show = () => {
+    const p = PHOTOS[list[pos]];
+    $('lbImg').src = 'photos/full/' + p.f; $('lbImg').alt = label(p.c) + ' photo';
+    $('lbOpen').href = 'photos/full/' + p.f;
+    $('lbCount').textContent = `${pos + 1} / ${list.length}`;
+    $('lbSave').textContent = 'Download';
+  };
+  const open = (i, from) => { list = from; pos = Math.max(0, list.indexOf(i)); show(); lb.showModal(); };
+  $('gal').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(+b.dataset.i, HIGHLIGHTS.map(([f]) => idx[f + '.jpg'])); });
+  $('grid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(+b.dataset.i, view); });
+  const step = d => { pos = (pos + d + list.length) % list.length; show(); };
+  $('lbPrev').addEventListener('click', () => step(-1));
+  $('lbNext').addEventListener('click', () => step(1));
+  $('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  let tx = null;
+  $('lbImg').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
+  $('lbImg').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); tx = null; });
+  $('lbSave').addEventListener('click', async () => {
+    const p = PHOTOS[list[pos]];
+    try {
+      const r = await fetch('photos/full/' + p.f);
+      await dl.save({filename: 'Meelah-Kamal-' + p.f, data: await r.blob()});
+      $('lbSave').textContent = 'Saved';
+    } catch { $('lbSave').textContent = 'Not saved'; }
+  });
+  (async () => {
+    try { dl = await window.claude?.use?.('downloads'); } catch { dl = null; }
+    if (dl) { $('lbSave').hidden = false; $('lbHint').hidden = true; }
+  })();
+
+  // message wall
+  $('msgs').innerHTML = WISHES.map(([t, a]) => `<div class="msg"><span>"${esc(t)}"</span><small>— ${esc(a)}</small></div>`).join('');
+  $('wishForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('wName').value.trim(), t = $('wText').value.trim();
+    if (!n || !t) return;
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/2348160908879?text=' + encodeURIComponent(`A message for Meelah & Kamal from ${n}:\n\n${t}`);
+    a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+    e.target.reset();
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#wName,#wText').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
