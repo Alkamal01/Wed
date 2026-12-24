@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meelah &amp; Kamal</title>
-<meta name="claude:search" content="A wedding memories website for Meelah and Kamal, married in December 2026. Visitors see how long the couple has been married, their wedding story, the bride and groom, a gallery of over 300 wedding photos to view and save, where each event took place, the invitation video and a message wall. Ivory and gold, laid out like a classic wedding website template.">
+<meta name="claude:search" content="A wedding memories website for Meelah and Kamal, married in December 2026. Visitors see how long the couple has been married, their wedding story, the bride and groom, a gallery of over 300 wedding photos to view and download, where each event took place, the invitation video and a message wall. Ivory and gold, laid out like a classic wedding website template.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@ button{font:inherit;color:inherit}
 h2{font:600 clamp(32px,4.6vw,44px)/1.1 "Dancing Script",cursive;color:var(--gold);text-align:center;margin:0 0 clamp(28px,5vw,56px)}
 h3{font:600 clamp(20px,2.6vw,26px)/1.2 "Dancing Script",cursive;color:var(--gold);margin:0}
 .date{font-size:12px;font-weight:400;margin:2px 0 8px}
-section{padding:clamp(56px,10vw,120px) 3vw 0}
+section{--gut:max(20px,4vw,calc((100% - 1280px)/2));padding:clamp(56px,10vw,120px) var(--gut) 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;background:var(--btn);color:#3a2a10;border:1px solid var(--btn);font:400 13px Poppins,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .btn.line{background:transparent;color:var(--gold);border-color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -41,7 +41,7 @@ section{padding:clamp(56px,10vw,120px) 3vw 0}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(70%,720px);margin:0 auto}
 .cd b{display:block;font:500 clamp(34px,6vw,58px)/1.1 "Dancing Script",cursive;color:var(--gold)}
 .cd span{font-size:10px;text-transform:uppercase}
-.wide{padding:0;height:clamp(260px,66vw,720px)}.wide img{object-position:50% 28%}
+.wide{padding:clamp(48px,8vw,96px) var(--gut) 0;height:auto}.wide img{height:clamp(240px,52vw,680px)}.wide img{object-position:50% 28%}
 
 /* story */
 .story{position:relative;width:min(76%,860px);margin:0 auto;padding-bottom:6px}
@@ -80,7 +80,7 @@ section{padding:clamp(56px,10vw,120px) 3vw 0}
 .grid .src{display:none}.grid button[hidden]{display:none}.grid .tile{display:block;width:100%;height:100%;background-size:500% 500%;background-repeat:no-repeat}.tile.s0{background-image:url(photos/sheets/s00.jpg)}.tile.s1{background-image:url(photos/sheets/s01.jpg)}.tile.s2{background-image:url(photos/sheets/s02.jpg)}.tile.s3{background-image:url(photos/sheets/s03.jpg)}.tile.s4{background-image:url(photos/sheets/s04.jpg)}.tile.s5{background-image:url(photos/sheets/s05.jpg)}.tile.s6{background-image:url(photos/sheets/s06.jpg)}.tile.s7{background-image:url(photos/sheets/s07.jpg)}.tile.s8{background-image:url(photos/sheets/s08.jpg)}.tile.s9{background-image:url(photos/sheets/s09.jpg)}.tile.s10{background-image:url(photos/sheets/s10.jpg)}.tile.s11{background-image:url(photos/sheets/s11.jpg)}.tile.s12{background-image:url(photos/sheets/s12.jpg)}.tile.x0{background-position-x:0%}.tile.y0{background-position-y:0%}.tile.x1{background-position-x:25%}.tile.y1{background-position-y:25%}.tile.x2{background-position-x:50%}.tile.y2{background-position-y:50%}.tile.x3{background-position-x:75%}.tile.y3{background-position-y:75%}.tile.x4{background-position-x:100%}.tile.y4{background-position-y:100%}
 
 /* time & place */
-.tp{display:flex;gap:clamp(8px,1.4vw,12px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.tp>:first-child{margin-inline-start:auto}.tp>:last-child{margin-inline-end:auto}.tp{display:flex;gap:clamp(8px,1.4vw,12px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .card{flex:0 0 clamp(220px,30%,330px);scroll-snap-align:start;border:1px solid var(--line);padding:clamp(14px,2.4vw,20px);display:flex;flex-direction:column}
 .card img{aspect-ratio:1.5;width:100%;object-fit:cover;margin-bottom:clamp(14px,2.4vw,24px)}
 .card p{margin:6px 0 0;font-size:clamp(11px,1.3vw,13px)}
@@ -118,7 +118,7 @@ dialog .stage{display:grid;place-items:center;padding:0 8px;position:relative}
 dialog .stage img{max-height:100%;max-width:100%;object-fit:contain}
 dialog .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;background:rgba(0,0,0,.35);color:#f3cf8a;font-size:30px;cursor:pointer}
 dialog .prev{left:6px}dialog .next{right:6px}
-dialog .bot{justify-content:center}
+dialog .bot{justify-content:center;flex-direction:column;padding-bottom:16px}
 dialog .x{background:transparent;border:1px solid #c9a865;color:#f3cf8a;min-height:44px;min-width:44px;cursor:pointer;font-size:20px}
 dialog .save{margin:0;font-size:14px;color:#f3dcab;text-align:center;max-width:520px}dialog .save b{color:#f3cf8a;font-weight:500}
 @media(max-width:560px){.hero .box{width:86%}.story{width:94%}.about{width:94%}.cd{width:92%}.wall{grid-template-columns:minmax(0,1fr)}.msg{aspect-ratio:auto}}
@@ -230,7 +230,7 @@ dialog .save{margin:0;font-size:14px;color:#f3dcab;text-align:center;max-width:5
 <section class="center">
   <h2>Thank You &amp;<br>Photos</h2>
   <h4>We Got Married!</h4>
-  <p>Thank you for your prayers, your presence and your love. Every photo from our celebrations is here for you to view and save.</p>
+  <p>Thank you for your prayers, your presence and your love. Every photo from our celebrations is here for you to view and download.</p>
   <button class="btn" type="button" data-filter="all">See the photos</button>
 </section>
 
@@ -266,7 +266,8 @@ dialog .save{margin:0;font-size:14px;color:#f3dcab;text-align:center;max-width:5
     <button class="nav next" id="lbNext" type="button" aria-label="Next photo">›</button>
   </div>
   <div class="bot">
-    <p class="save">To save this photo: <b>press and hold it</b> on a phone, or <b>right-click it</b> and choose “Save image” on a computer.</p>
+    <a class="btn" id="lbDl" download>Download photo</a>
+    <p class="save">If the button doesn’t work, <b>press and hold the photo</b> on a phone, or <b>right-click it</b> and choose “Save image” on a computer.</p>
   </div>
 </dialog>
 
@@ -329,7 +330,7 @@ dialog .save{margin:0;font-size:14px;color:#f3dcab;text-align:center;max-width:5
   const lb = $('lb'); let list = [], pos = 0;
   const show = () => {
     const p = PHOTOS[list[pos]];
-    $('lbImg').src = urlOf(list[pos]); $('lbImg').alt = label(p.c) + ' photo';
+    $('lbImg').src = urlOf(list[pos]); $('lbDl').href = urlOf(list[pos]); $('lbDl').setAttribute('download', 'Meelah-Kamal-' + p.f); $('lbImg').alt = label(p.c) + ' photo';
     $('lbCount').textContent = `${pos + 1} / ${list.length}`;
   };
   const open = (i, from) => { list = from; pos = Math.max(0, list.indexOf(i)); show(); lb.showModal(); };
