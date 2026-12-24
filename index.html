@@ -340,6 +340,8 @@ dialog .save{margin:0;font-size:14px;color:#f3dcab;text-align:center;max-width:5
   $('lbPrev').addEventListener('click', () => step(-1));
   $('lbNext').addEventListener('click', () => step(1));
   $('lbClose').addEventListener('click', () => lb.close());
+  // clicking empty space (not the photo, a button or a link) also closes
+  lb.addEventListener('click', e => { if (!e.target.closest('img, button, a, .save')) lb.close(); });
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
   let tx = null;
   $('lbImg').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
