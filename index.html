@@ -268,7 +268,8 @@ dialog .hint{font-size:12px;color:#d9c39a;width:100%;text-align:center}
   <div class="bot">
     <button class="btn" id="lbSave" type="button" hidden>Download</button>
     <a class="btn" id="lbOpen" target="_blank" rel="noopener">Open full size</a>
-    <span class="hint" id="lbHint">Opens the photo full size. Press and hold (phone) or right-click (computer) to save it.</span>
+    <span class="hint" id="lbMsg" role="status"></span>
+    <span class="hint" id="lbHint">You can also press and hold the photo (phone) or right-click it (computer) to save it.</span>
   </div>
 </dialog>
 
@@ -334,7 +335,7 @@ dialog .hint{font-size:12px;color:#d9c39a;width:100%;text-align:center}
     $('lbImg').src = urlOf(list[pos]); $('lbImg').alt = label(p.c) + ' photo';
     $('lbOpen').href = urlOf(list[pos]);
     $('lbCount').textContent = `${pos + 1} / ${list.length}`;
-    $('lbSave').textContent = 'Download';
+    $('lbSave').textContent = 'Download'; $('lbMsg').textContent = '';
   };
   const open = (i, from) => { list = from; pos = Math.max(0, list.indexOf(i)); show(); lb.showModal(); };
   $('gal').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(+b.dataset.i, HIGHLIGHTS.map(([f]) => idx[f + '.jpg'])); });
@@ -347,17 +348,41 @@ dialog .hint{font-size:12px;color:#d9c39a;width:100%;text-align:center}
   let tx = null;
   $('lbImg').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
   $('lbImg').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); tx = null; });
+  // get the photo's bytes: fetch first, then redraw the shown image as a fallback
+  const bytesOf = async i => {
+    for (const u of ['photos/full/' + PHOTOS[i].f, urlOf(i)]) {
+      try {
+        const r = await fetch(u);
+        if (r.ok) { const b = await r.blob(); if (b.size) return b; }
+      } catch {}
+    }
+    const img = $('lbImg');
+    if (!img.complete || !img.naturalWidth) await new Promise((ok, no) => { img.onload = ok; img.onerror = no; });
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext('2d').drawImage(img, 0, 0);
+    return await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('no image data')), 'image/jpeg', 0.92));
+  };
+  const REASON = {declined: 'Download cancelled.', rate_limited: 'Please wait a moment and try again.', host_unavailable: 'This app cannot save files. Open the page in a browser to download.', unavailable: 'Downloads are not available here. Use Open full size instead.'};
   $('lbSave').addEventListener('click', async () => {
-    const p = PHOTOS[list[pos]];
+    const p = PHOTOS[list[pos]], btn = $('lbSave');
+    btn.disabled = true; btn.textContent = 'Preparing…'; $('lbMsg').textContent = '';
+    let data;
+    try { data = await bytesOf(list[pos]); }
+    catch (e) { btn.disabled = false; btn.textContent = 'Download'; $('lbMsg').textContent = 'Could not load the photo (' + (e && e.message || 'error') + '). Use Open full size instead.'; return; }
     try {
-      const r = await fetch(urlOf(list[pos]));
-      await dl.save({filename: 'Meelah-Kamal-' + p.f, data: await r.blob()});
-      $('lbSave').textContent = 'Saved';
-    } catch { $('lbSave').textContent = 'Not saved'; }
+      await dl.save({filename: 'Meelah-Kamal-' + p.f, data});
+      btn.textContent = 'Saved';
+    } catch (e) {
+      btn.textContent = 'Download';
+      const code = e && e.code || 'error';
+      $('lbMsg').textContent = REASON[code] || ('Not saved (' + code + (e && e.message ? ': ' + e.message : '') + ').');
+    }
+    btn.disabled = false;
   });
   (async () => {
     try { dl = await window.claude?.use?.('downloads'); } catch { dl = null; }
-    if (dl) { $('lbSave').hidden = false; $('lbHint').hidden = true; }
+    if (dl) { $('lbSave').hidden = false; }
   })();
 
   // message wall
